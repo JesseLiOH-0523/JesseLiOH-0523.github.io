@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歌词 · FrSCN</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="song.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FrSCN 首页">FrSCN<span>.</span></a>
+    <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../dankagu/index.html">DankaguPL</a><a href="index.html" aria-current="location">歌词库</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <a href="index.html">← 歌词库</a>
+      <h1 id="title">歌词</h1>
+      <p id="status">正在打开曲目。</p>
+    </div>
+    <section id="reader" aria-label="歌词正文" hidden>
+      <div class="reader-controls">
+        <div id="versions" role="group" aria-label="演唱版本"></div>
+        <label id="furigana-control"><input id="furigana" type="checkbox" checked> 显示振假名</label>
+      </div>
+      <p id="credit" aria-live="polite"></p>
+      <div id="lines"></div>
+    </section>
+    <noscript><p>歌词阅读页需要启用 JavaScript。</p></noscript>
+  </main>
+</body>
+</html>
