@@ -1,3 +1,9 @@
+/* The single U+F8FF glyph preserves the online name across platforms. Apple outline from Simple Icons (CC0). */
+@font-face {
+  font-family: "FrSCN mark";
+  src: url("data:font/woff;base64,d09GRgABAAAAAAMMAAoAAAAAA2gAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADAAAABgPd9OH2NtYXAAAAGcAAAAKgAAADQADPlSZ2x5ZgAAAdAAAAC3AAAAvqKxAHNoZWFkAAAA9AAAADYAAAA2MHloPWhoZWEAAAEsAAAAHgAAACQGSwL2aG10eAAAAZQAAAAGAAAABgNhAABsb2NhAAAByAAAAAYAAAAGAF8AAG1heHAAAAFMAAAAFgAAACAABQBAbmFtZQAAAogAAABzAAAAtEUuq6hwb3N0AAAC/AAAAA8AAAAmANYAAAABAAAAAQAA40HcR18PPPUAAQPoAAAAAOc0Ei0AAAAA5zQSLQBEAAECuQMCAAAAAwACAAAAAAAAeJxjYGRgYA76nwUkFRgcGbKYtjEARVAAIwBULANIAAB4nGNgZGBgYGKwA2IGMAsNAAAG0wBGAAB4nGNgZlZgnMDAysDCQAQQQGLbAwEDw4//P/4zB/3PYmBgDmKYhqZcgYEBACOFCIQDIAAAAEEAAHicY2BgYGJgYGAGYhEgyQimWRgUgDQLEAL5P/7//w8h2ZnA8gwAd30IUwAAAAAAAABfAAB4nB3HWQrCMBRA0bxXiSBoR5ukYofYphVrsVVSESfQJbgA8UtwCX67KHfnAPfjXILkTADfBpIF2RECdaM1C5ENDOaFuKS0+00qNZE/KpVXqFut28b3W0pz9R+fduFlluu4X68ZioRDVEQAYsTbPJBZOFZSiFlmicLtieBSi2r69PZxJ3CHh3GHe5h5jgG9SIKT6my2TS08FekGTMu0AMI5S6+Pe1muwLZvPDGSo88TkEfxAQDnFrcAeJxNir0OQDAYRU9p6meQEJPJE3gCm8TGwBN0oAOWJt5flYQ73Nxzvg+IWRHcEaS+7wREjp4tf16RkBMiZOJMSfXugIzm3fLnFQVtb+durA9tt2kx566tF4NjeiwzHSM1B9rRxsSC4WT3/H0Mz/0CP7QUtgB4nGNgYsAPQPKXAAFMANcA") format("woff");
+  unicode-range: U+F8FF;
+}
 :root {
   color-scheme: dark;
   --ink: #101010;
@@ -20,7 +26,7 @@ button, summary { font: inherit; }
 .skip-link:focus { top: 8px; }
 .site-header { border-bottom: 1px solid var(--rule); }
 .header-inner { min-height: 75px; display: flex; align-items: center; gap: clamp(22px, 5vw, 78px); }
-.wordmark { display: inline-flex; align-items: baseline; font-family: var(--sans); font-size: 25px; font-weight: 800; letter-spacing: -.09em; line-height: 1; }
+.wordmark { display: inline-flex; align-items: baseline; font-family: var(--sans); font-size: 25px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
 .wordmark span, .front h1 span, .section-title span { color: var(--signal); }
 .site-nav { display: flex; align-items: center; gap: clamp(12px, 2.5vw, 35px); margin-left: auto; }
 .site-nav a { font-size: 13px; line-height: 1; padding-block: 18px; color: var(--secondary); }
@@ -40,7 +46,7 @@ button, summary { font: inherit; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; column-gap: clamp(30px, 5.5vw, 102px); padding: clamp(46px, 6vw, 88px) 0; }
 .hero-copy { min-width: 0; }
 .front .hello { margin: 0 0 2px .04em; color: var(--paper); font: 400 clamp(25px, 2.5vw, 39px)/1.1 var(--sans); letter-spacing: -.055em; }
-.front h1 { max-width: 100%; margin-left: -.047em; font: 700 clamp(78px, 9.4vw, 143px)/.98 var(--sans); letter-spacing: -.09em; }
+.front h1 { max-width: 100%; margin-left: -.047em; font: 700 clamp(78px, 9.4vw, 143px)/.98 var(--sans); letter-spacing: -.065em; }
 .handles { display: flex; flex-wrap: wrap; gap: 4px 15px; margin-top: 23px; color: #cbc7c4; font: 500 clamp(12px, 1.1vw, 15px)/1.65 var(--sans); }
 .handles span + span { padding-left: 15px; border-left: 1px solid #56544f; }
 .front .hero-intro { margin-top: clamp(17px, 2.15vw, 34px); max-width: 33ch; color: #d9d5cf; font-size: clamp(18px, 1.65vw, 25px); line-height: 1.45; letter-spacing: -.025em; }
@@ -143,3 +149,5 @@ button, summary { font: inherit; }
   .handles span + span { border: 0; padding-left: 0; }
   .site-nav a[aria-current="page"]::before { display: none; }
 }
+
+.handles, .inner-page .names { font-family: "FrSCN mark", var(--sans); }
