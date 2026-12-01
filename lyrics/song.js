@@ -35,7 +35,7 @@ function showVersion(version, selectedButton) {
 }
 
 if (song) {
-  document.title = song.title + " · 歌词库 · FrSCN";
+  document.title = song.title + " · Lyrics · FrSCN";
   songTitle.textContent = song.title;
   if (song.versions.length) {
     statusMessage.hidden = true;
@@ -53,9 +53,9 @@ if (song) {
     });
     showVersion(song.versions[0], versionButtons.firstElementChild);
   } else {
-    statusMessage.textContent = "这首歌暂时还没有歌词版本。";
+    statusMessage.textContent = "No lyrics have been added to this song yet.";
   }
 } else {
-  songTitle.textContent = "找不到这首歌";
-  statusMessage.textContent = "可以返回歌词库查看已收录的歌曲。";
+  songTitle.textContent = "Song not found";
+  statusMessage.textContent = "Return to the collection to choose a song.";
 }
