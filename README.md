@@ -56,6 +56,6 @@ const lyricCatalog = [
 
 ## 发布
 
-GitHub 仓库应归个人账号 `JesseLiOH-0523` 所有，仓库名为 `JesseLiOH-0523.github.io`。将本目录内的文件放在 `main` 分支根目录。在 **Settings → Pages → Deploy from a branch** 选择 **main** 和 **/(root)**。成功部署后可通过 `https://jesselioh-0523.github.io/` 访问。
+GitHub 仓库应归个人账号 `JesseLiOH` 所有，仓库名为 `JesseLiOH.github.io`。将本目录内的文件放在 `main` 分支根目录。在 **Settings → Pages → Deploy from a branch** 选择 **main** 和 **/(root)**。成功部署后可通过 `https://jesselioh.github.io/` 访问。
 
 这里仅放可公开的内容。私人文件保存在独立的私人仓库。
