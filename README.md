@@ -5,11 +5,13 @@
 | 路径 | 用途 |
 | --- | --- |
 | `index.html` | 个人介绍、公开栏目入口 |
-| `dankagu/index.html` | 两个 DankaguPL 工具的入口 |
+| `dankagu/index.html` | DankaguPL Lab 和当前精选的 Scatter Analyzer |
 | `lyrics/index.html` | 歌词索引页 |
 | `lyrics/catalog.js` | 歌名、演唱版本、歌词与振假名 |
 | `lyrics/song.html` | 全部歌曲共用的阅读页 |
-| `assets/site.css` | 各个页面共用的版式、导航和配色 |
+| `about/index.html` | 个人介绍 |
+| `travel/aeroplan.html`、`travel/spotting.html` | 航空栏目 |
+| `assets/home.css`、`assets/sections.css` | 首页与各栏目样式 |
 
 ## 添加第一首歌
 
@@ -48,8 +50,8 @@ const lyricCatalog = [
 
 ## 维护栏目
 
-- 在首页的 `section.intro` 中补充自我介绍。
-- 工具页已经链接两个 GitHub 仓库。工具源码和许可证放在各自仓库，首个版本发布后再添加下载地址。
+- 在首页的 `.hero-copy` 中编辑英文简介，在 `about/index.html` 中扩写。首页头像为内嵌 WebP。
+- Lab 目前展示 Scatter Analyzer。其他工具准备好后，在 `dankagu/index.html` 中加入入口。
 - 添加新栏目时，在根目录建一个子目录，并在各页面的主导航和首页补上入口。
 
 ## 发布
