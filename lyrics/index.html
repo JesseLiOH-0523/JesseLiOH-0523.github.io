@@ -1,27 +1,49 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>歌词库 · FrSCN</title>
-  <link rel="stylesheet" href="../assets/site.css">
+  <meta name="color-scheme" content="dark">
+  <title>Lyrics · FrSCN</title>
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/sections.css">
   <script defer src="catalog.js"></script>
   <script defer src="index.js"></script>
 </head>
-<body>
-  <a class="skip" href="#main">跳至正文</a>
-  <header><div class="wrap bar">
-    <a class="brand" href="../index.html" aria-label="FrSCN 首页">FrSCN<span>.</span></a>
-    <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../dankagu/index.html">DankaguPL</a><a href="index.html" aria-current="page">歌词库</a></nav>
-  </div></header>
+<body class="inner-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="FrSCN home">FrSCN<span>.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../lyrics/index.html" aria-current="page">Lyrics</a>
+        <a href="../index.html#travel">Travel</a>
+        <a href="../about/index.html">About</a>
+      </nav>
+      <details class="locale">
+        <summary aria-label="Site language: English">EN <span aria-hidden="true">⌄</span></summary>
+        <div class="locale-menu">
+          <span lang="en">English <span aria-label="selected">✓</span></span>
+          <span lang="zh-Hans">简体中文 <small lang="en">Planned</small></span>
+          <span lang="fr">Français <small lang="en">Planned</small></span>
+        </div>
+      </details>
+    </div>
+  </header>
   <main class="wrap" id="main">
-    <div class="intro"><h1>歌词库</h1><p>二次元、ボカロ和东方同人曲的歌词收藏。</p></div>
-    <section class="empty" id="empty">
-      <h2>还没有收录歌曲</h2>
-      <p>收录后可在此查看手工标音的日语歌词，或选择同曲的其他演唱版本。</p>
-    </section>
-    <div id="songs" class="rows" hidden aria-label="已收录曲目"></div>
-    <noscript><p>曲目索引需要启用 JavaScript。</p></noscript>
+    <div class="inner-intro">
+      <h1 class="archive-title">Lyrics</h1>
+      <p>Anime songs, Vocaloid and Touhou arrangements, with hand-checked Japanese readings and alternate vocal versions.</p>
+    </div>
+    <div class="content-block" id="empty"><p>No songs have been added yet.</p></div>
+    <div id="songs" class="collection" hidden aria-label="Song index"></div>
+    <noscript><p>Enable JavaScript to browse the collection.</p></noscript>
   </main>
+  <footer class="site-footer"><div class="wrap foot">
+    <a href="../index.html">FrSCN</a>
+    <a href="https://github.com/JesseLiOH-0523">GitHub <span aria-hidden="true">↗</span></a>
+  </div></footer>
 </body>
 </html>
