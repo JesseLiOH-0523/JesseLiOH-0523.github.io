@@ -3,14 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <title>Lyrics reader · FrSCN</title>
+  <script>
+    try {
+      if (localStorage.getItem("frscn.lyrics.readerTheme") === "light") {
+        document.documentElement.dataset.readerTheme = "light";
+      }
+    } catch {
+      // The switch still works when the browser blocks saved preferences.
+    }
+  </script>
   <link rel="stylesheet" href="../assets/home.css">
-  <link rel="stylesheet" href="../assets/sections.css">
+  <link rel="stylesheet" href="../assets/sections.css?v=reader-theme-1">
   <script defer src="catalog.js"></script>
-  <script defer src="song.js"></script>
+  <script defer src="song.js?v=reader-theme-1"></script>
 </head>
-<body class="inner-page">
+<body class="inner-page song-reader">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-shell header-inner">
@@ -35,13 +44,25 @@
   <main class="wrap" id="main">
     <div class="inner-intro">
       <a class="reader-back" href="index.html">← Lyrics collection</a>
-      <h1 class="archive-title" id="title">Lyrics</h1>
+      <h1 class="archive-title" id="song-title">Lyrics</h1>
+      <dl id="song-credits" hidden></dl>
       <p id="status">Opening song…</p>
     </div>
     <section id="reader" aria-label="Song lyrics" hidden>
       <div class="reader-controls">
-        <div id="versions" role="group" aria-label="Vocal version"></div>
+        <div id="languages" role="group" aria-label="Vocal language">
+          <button type="button" class="reader-language" data-language="ja" aria-label="Japanese" aria-pressed="false" disabled>JP</button>
+          <button type="button" class="reader-language" data-language="en" aria-label="English" aria-pressed="false" disabled>EN</button>
+          <button type="button" class="reader-language" data-language="fr" aria-label="French" aria-pressed="false" disabled>FR</button>
+          <button type="button" class="reader-language" data-language="zh" aria-label="Chinese" aria-pressed="false" disabled>CN</button>
+        </div>
+        <label id="versions-control" hidden>Version <select id="versions"></select></label>
         <label id="furigana-control"><input id="furigana" type="checkbox" checked> Show furigana</label>
+        <label class="reader-theme-switch">
+          <input id="reader-light-theme" type="checkbox" role="switch" autocomplete="off">
+          <span class="theme-track" aria-hidden="true"></span>
+          Light background
+        </label>
       </div>
       <p id="credit" aria-live="polite"></p>
       <div id="lines"></div>

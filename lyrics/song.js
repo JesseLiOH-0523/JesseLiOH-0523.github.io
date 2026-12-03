@@ -1,11 +1,21 @@
 const songId = new URLSearchParams(location.search).get("id");
 const song = lyricCatalog.find(entry => entry.id === songId);
-const songTitle = document.getElementById("title");
+const songTitle = document.getElementById("song-title");
 const statusMessage = document.getElementById("status");
 const reader = document.getElementById("reader");
-const versionButtons = document.getElementById("versions");
-const furigana = document.getElementById("furigana");
 const lines = document.getElementById("lines");
+
+const lightTheme = document.getElementById("reader-light-theme");
+lightTheme.checked = document.documentElement.dataset.readerTheme === "light";
+lightTheme.addEventListener("change", () => {
+  const theme = lightTheme.checked ? "light" : "dark";
+  document.documentElement.dataset.readerTheme = theme;
+  try {
+    localStorage.setItem("frscn.lyrics.readerTheme", theme);
+  } catch {
+    // Keep the current choice for this page even without local storage.
+  }
+});
 
 function makeLine(segments) {
   const line = document.createElement("p");
@@ -23,35 +33,95 @@ function makeLine(segments) {
   return line;
 }
 
-function showVersion(version, selectedButton) {
-  for (const button of versionButtons.children) {
-    button.setAttribute("aria-pressed", String(button === selectedButton));
-  }
+function addCredits(heading, key, entities) {
+  if (!entities.length) return;
+  const credits = document.getElementById("song-credits");
+  const term = document.createElement("dt");
+  term.textContent = heading;
+  const names = document.createElement("dd");
+  entities.forEach((entity, index) => {
+    const link = document.createElement("a");
+    const labels = entity.labels || {};
+    link.textContent = labels.en || labels.jp || labels.cn || labels.fr || "#" + entity.id;
+    link.href = "index.html?" + new URLSearchParams({[key]: entity.id});
+    if (index) names.append(", ");
+    names.append(link);
+  });
+  credits.append(term, names);
+  credits.hidden = false;
+}
+
+function languageTag(value) {
+  const parts = (value || "").trim().replace(/_/g, "-").split("-");
+  const base = parts[0].toLowerCase();
+  parts[0] = base === "jp" ? "ja" : base === "cn" ? "zh" : base;
+  return parts.join("-");
+}
+
+function startReader(versions) {
+  const buttons = document.querySelectorAll("#languages button[data-language]");
+  const picker = document.getElementById("versions");
   const credit = document.getElementById("credit");
-  credit.textContent = version.singer ? version.label + " · " + version.singer : version.label;
-  lines.lang = version.lang;
-  lines.replaceChildren(...version.lines.map(makeLine));
-  document.getElementById("furigana-control").hidden = !lines.querySelector("ruby");
+  const furigana = document.getElementById("furigana");
+  const tags = versions.map(version => languageTag(version.lang));
+  const groups = new Map();
+  const remembered = new Map();
+  tags.forEach((tag, index) => {
+    const language = tag.split("-")[0];
+    if (!groups.has(language)) groups.set(language, []);
+    groups.get(language).push(index);
+  });
+  const buttonLanguages = new Set(Array.from(buttons, button => button.dataset.language));
+  const hasOtherLanguages = [...groups.keys()].some(language => !buttonLanguages.has(language));
+  const allIndices = versions.map((_, index) => index);
+
+  function showVersion(index) {
+    const version = versions[index];
+    const language = tags[index].split("-")[0];
+    remembered.set(language, index);
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    }
+    // The full selector keeps versions in additional languages accessible.
+    const choices = hasOtherLanguages ? allIndices : groups.get(language);
+    const options = choices.map(i => {
+      const take = versions[i];
+      const name = take.singer ? take.label + " · " + take.singer : take.label;
+      return new Option(name, String(i));
+    });
+    picker.replaceChildren(...options);
+    picker.value = String(index);
+    document.getElementById("versions-control").hidden = choices.length <= 1;
+
+    credit.textContent = picker.selectedOptions[0].textContent;
+    lines.lang = tags[index];
+    lines.replaceChildren(...version.lines.map(makeLine));
+    document.getElementById("furigana-control").hidden = !lines.querySelector("ruby");
+  }
+
+  for (const button of buttons) {
+    const language = button.dataset.language;
+    button.disabled = !groups.has(language);
+    if (!button.disabled) {
+      button.addEventListener("click", () => showVersion(remembered.get(language) ?? groups.get(language)[0]));
+    }
+  }
+  picker.addEventListener("change", () => showVersion(Number(picker.value)));
+  furigana.addEventListener("change", () => lines.classList.toggle("hide-furigana", !furigana.checked));
+  lines.classList.toggle("hide-furigana", !furigana.checked);
+  statusMessage.hidden = true;
+  reader.hidden = false;
+  showVersion(0);
 }
 
 if (song) {
   document.title = song.title + " · Lyrics · FrSCN";
   songTitle.textContent = song.title;
+  if (song.work) addCredits("Anime", "work", [song.work]);
+  const characters = song.characters || [];
+  addCredits(characters.length > 1 ? "Characters" : "Character", "character", characters);
   if (song.versions.length) {
-    statusMessage.hidden = true;
-    reader.hidden = false;
-    for (const version of song.versions) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = version.label;
-      button.addEventListener("click", () => showVersion(version, button));
-      versionButtons.append(button);
-    }
-    versionButtons.hidden = song.versions.length === 1;
-    furigana.addEventListener("change", () => {
-      lines.classList.toggle("hide-furigana", !furigana.checked);
-    });
-    showVersion(song.versions[0], versionButtons.firstElementChild);
+    startReader(song.versions);
   } else {
     statusMessage.textContent = "No lyrics have been added to this song yet.";
   }
