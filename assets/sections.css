@@ -212,6 +212,7 @@ html[data-reader-theme="light"] .song-reader .reader-language:disabled {
 .song-reader #credit { margin-block: 1.4rem .95rem; font-size: 1rem; }
 .song-reader #lines {
   max-width: 64rem;
+  padding-block-start: 1.25rem;
   color: var(--inner-ink);
   font-size: clamp(1.625rem, 2.5vw, 2.125rem);
   line-height: 2.05;
