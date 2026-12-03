@@ -80,7 +80,6 @@ function languageTag(value) {
 function startReader(versions) {
   const buttons = document.querySelectorAll("#languages button[data-language]");
   const picker = document.getElementById("versions");
-  const credit = document.getElementById("credit");
   const furigana = document.getElementById("furigana");
   const tags = versions.map(version => languageTag(version.lang));
   const groups = new Map();
@@ -104,15 +103,18 @@ function startReader(versions) {
     // The full selector keeps versions in additional languages accessible.
     const choices = hasOtherLanguages ? allIndices : groups.get(language);
     const options = choices.map(i => {
-      const take = versions[i];
-      const name = take.singer ? take.label + " · " + take.singer : take.label;
+      const tag = tags[i];
+      const sameLanguage = groups.get(tag.split("-")[0]);
+      const languageName = tag.toUpperCase() || "Other";
+      const name = sameLanguage.length === 1
+        ? languageName
+        : languageName + " · " + (sameLanguage.indexOf(i) + 1);
       return new Option(name, String(i));
     });
     picker.replaceChildren(...options);
     picker.value = String(index);
     document.getElementById("versions-control").hidden = choices.length <= 1;
 
-    credit.textContent = picker.selectedOptions[0].textContent;
     lines.lang = tags[index];
     lines.replaceChildren(...version.lines.map(makeLine));
     document.getElementById("furigana-control").hidden = !lines.querySelector("ruby");
