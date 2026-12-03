@@ -37,7 +37,26 @@ function addCredits(heading, key, entities) {
   if (!entities.length) return;
   const credits = document.getElementById("song-credits");
   const term = document.createElement("dt");
-  term.textContent = heading;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(svgNS, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("width", "18");
+  icon.setAttribute("height", "18");
+  icon.setAttribute("role", "img");
+  icon.setAttribute("aria-label", heading);
+  icon.style.verticalAlign = "middle";
+
+  const shape = document.createElementNS(svgNS, "path");
+  shape.setAttribute("d", key === "work"
+    ? "M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"
+    : "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2");
+  shape.setAttribute("fill", "none");
+  shape.setAttribute("stroke", "currentColor");
+  shape.setAttribute("stroke-width", "1.7");
+  shape.setAttribute("stroke-linecap", "round");
+  shape.setAttribute("stroke-linejoin", "round");
+  icon.append(shape);
+  term.append(icon);
   const names = document.createElement("dd");
   entities.forEach((entity, index) => {
     const link = document.createElement("a");
@@ -61,7 +80,6 @@ function languageTag(value) {
 function startReader(versions) {
   const buttons = document.querySelectorAll("#languages button[data-language]");
   const picker = document.getElementById("versions");
-  const credit = document.getElementById("credit");
   const furigana = document.getElementById("furigana");
   const tags = versions.map(version => languageTag(version.lang));
   const groups = new Map();
@@ -85,15 +103,18 @@ function startReader(versions) {
     // The full selector keeps versions in additional languages accessible.
     const choices = hasOtherLanguages ? allIndices : groups.get(language);
     const options = choices.map(i => {
-      const take = versions[i];
-      const name = take.singer ? take.label + " · " + take.singer : take.label;
+      const tag = tags[i];
+      const sameLanguage = groups.get(tag.split("-")[0]);
+      const languageName = tag.toUpperCase() || "Other";
+      const name = sameLanguage.length === 1
+        ? languageName
+        : languageName + " · " + (sameLanguage.indexOf(i) + 1);
       return new Option(name, String(i));
     });
     picker.replaceChildren(...options);
     picker.value = String(index);
     document.getElementById("versions-control").hidden = choices.length <= 1;
 
-    credit.textContent = picker.selectedOptions[0].textContent;
     lines.lang = tags[index];
     lines.replaceChildren(...version.lines.map(makeLine));
     document.getElementById("furigana-control").hidden = !lines.querySelector("ruby");
@@ -117,7 +138,7 @@ function startReader(versions) {
 if (song) {
   document.title = song.title + " · Lyrics · FrSCN";
   songTitle.textContent = song.title;
-  if (song.work) addCredits("Anime", "work", [song.work]);
+  if (song.work) addCredits("Work or collection", "work", [song.work]);
   const characters = song.characters || [];
   addCredits(characters.length > 1 ? "Characters" : "Character", "character", characters);
   if (song.versions.length) {
