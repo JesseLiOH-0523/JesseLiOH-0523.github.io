@@ -1,7 +1,32 @@
 const songList = document.getElementById("songs");
 const emptyMessage = document.getElementById("empty");
 
-for (const song of lyricCatalog) {
+function numericEntityId(entity) {
+  const raw = String(entity?.id ?? "").trim();
+  const id = Number(raw);
+  return raw && Number.isSafeInteger(id) && id >= 0 ? id : Infinity;
+}
+
+function orderedSongs(catalogue) {
+  // The manager exports in ascending numeric song_id order. song.id is the public URL key.
+  const entries = catalogue.map((song, songIdOrder) => ({
+    song,
+    songIdOrder,
+    workId: numericEntityId(song.work),
+    characterId: (song.characters || []).reduce(
+      (lowest, character) => Math.min(lowest, numericEntityId(character)),
+      Infinity
+    )
+  }));
+  entries.sort((a, b) => {
+    if (a.workId !== b.workId) return a.workId - b.workId;
+    if (a.characterId !== b.characterId) return a.characterId - b.characterId;
+    return a.songIdOrder - b.songIdOrder;
+  });
+  return entries.map(entry => entry.song);
+}
+
+for (const song of orderedSongs(lyricCatalog)) {
   const row = document.createElement("section");
   row.className = "row";
   const title = document.createElement("h2");
