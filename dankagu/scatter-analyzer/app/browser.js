@@ -10,7 +10,7 @@
       intro: 'Explore your chart accuracy by difficulty. Open a second report to track your progress or compare scores with another player.',
       browse: 'Open save or report…', formats: 'CSV reports open locally. Stamp checks use a digest. Game saves are sent only after you confirm.',
       loadSample: 'View sample report', sampleName: 'Sample report', sampleRead: 'The sample could not be loaded. Try again or open your own report.',
-      language: 'Language', loading: 'Reading file…', dashboard: 'Accuracy scatter plot',
+      feedback: 'Submit feedback', language: 'Language', loading: 'Reading file…', dashboard: 'Accuracy scatter plot',
       pathTitle: 'Typical Windows save location', copy: 'Copy path', copied: 'Path copied.',
       copyManually: 'The path is selected. Press Ctrl+C or use your device’s Copy command.',
       pathStep1: 'Copy the path, then choose Open save or report…',
@@ -42,7 +42,7 @@
       intro: '按谱面等级查看准确度。打开第二份报告，可以追踪自己的进步，也可以和其他玩家逐谱对比。',
       browse: '打开存档或报告…', formats: 'CSV 报告在浏览器内读取，印章校验使用摘要。游戏存档须经你确认后才会发送。',
       loadSample: '试用示例报告', sampleName: '示例报告', sampleRead: '无法载入示例。请重试，或打开您自己的报告。',
-      language: '语言', loading: '正在读取文件…', dashboard: '准确度散点图',
+      feedback: '提交反馈', language: '语言', loading: '正在读取文件…', dashboard: '准确度散点图',
       pathTitle: 'Windows 存档的常用位置', copy: '复制路径', copied: '路径已复制。',
       copyManually: '路径已选中。请按 Ctrl+C，或使用设备上的「复制」命令。',
       pathStep1: '复制路径，然后点击「打开存档或报告…」。',
@@ -74,7 +74,7 @@
       intro: '譜面レベルごとの精度を確認できます。2つ目のレポートを開くと、過去の記録やほかのプレイヤーの成績と譜面ごとに比較できます。',
       browse: 'セーブまたはレポートを開く…', formats: 'CSV はブラウザー内で読み込み、ハッシュ値でスタンプを検証します。ゲームのセーブは確認後に送信します。',
       loadSample: 'サンプルを試す', sampleName: 'サンプルレポート', sampleRead: 'サンプルを読み込めませんでした。もう一度試すか、ご自分のレポートを開いてください。',
-      language: '言語', loading: 'ファイルを読み込み中…', dashboard: '精度の散布図',
+      feedback: 'フィードバックを送る', language: '言語', loading: 'ファイルを読み込み中…', dashboard: '精度の散布図',
       pathTitle: 'Windows での一般的なセーブデータの保存場所', copy: 'パスをコピー', copied: 'パスをコピーしました。',
       copyManually: 'パスを選択しました。Ctrl+C を押すか、端末の「コピー」を選んでください。',
       pathStep1: 'パスをコピーして「セーブまたはレポートを開く…」を選びます。',
@@ -317,7 +317,7 @@
     const next = document.createElement('iframe');
     next.id = 'graph-frame';
     next.title = strings[language].dashboard;
-    next.src = './dashboard.html?ui=sample-report&lang=' + encodeURIComponent(language);
+    next.src = './dashboard.html?ui=site-feedback&lang=' + encodeURIComponent(language);
     if (graph) graph.replaceWith(next);
     else document.body.append(next);
     graph = next;
