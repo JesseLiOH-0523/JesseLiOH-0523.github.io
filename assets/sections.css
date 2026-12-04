@@ -26,6 +26,8 @@ h2 { font-size: clamp(1.55rem, 3.4vw, 2.6rem); letter-spacing: -.045em; font-wei
 .names div + div { color: var(--inner-muted); }
 .site-footer { border-top: 1px solid var(--inner-rule); margin-top: clamp(3.5rem, 10vw, 7rem); }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.4rem; font-size: .87rem; color: var(--inner-muted); }
+.site-footer > .lyrics-footer { display: block; color: var(--inner-muted); font-size: .875rem; line-height: 1.5; }
+.lyrics-footer .foot { justify-content: flex-start; flex-wrap: wrap; padding: .75rem 0 0; }
 .foot a { text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
 .archive-title { font-family: "Baskervville", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.055em; }
