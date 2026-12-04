@@ -110,7 +110,7 @@ button, summary { font: inherit; }
 .shelf-row strong { font-size: clamp(19px, 1.8vw, 26px); font-weight: 500; letter-spacing: -.04em; }
 .shelf-row small { color: var(--secondary); font-size: 13px; }
 .shelf-row > span:last-child { font-size: 20px; color: var(--secondary); }
-.shelf-row:hover strong, .shelf-row:hover > span:last-child { color: var(--signal); }
+a.shelf-row:hover strong, a.shelf-row:hover > span:last-child { color: var(--signal); }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 27px 0 38px; border-top: 1px solid var(--rule); }
 .site-footer > div { display: flex; gap: 20px; align-items: center; font: 13px var(--sans); color: var(--secondary); }
 @media (max-width: 740px) {
