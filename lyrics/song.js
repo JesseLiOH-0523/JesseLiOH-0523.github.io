@@ -81,6 +81,8 @@ function startReader(versions) {
   const buttons = document.querySelectorAll("#languages button[data-language]");
   const picker = document.getElementById("versions");
   const furigana = document.getElementById("furigana");
+  const coverCredit = document.createElement("p");
+  coverCredit.id = "credit";
   const tags = versions.map(version => languageTag(version.lang));
   const groups = new Map();
   const remembered = new Map();
@@ -117,6 +119,15 @@ function startReader(versions) {
 
     lines.lang = tags[index];
     lines.replaceChildren(...version.lines.map(makeLine));
+
+    const singer = version.singer?.trim();
+    if (singer) {
+      coverCredit.textContent = `Cover by ${singer}`;
+      lines.after(coverCredit);
+    } else {
+      coverCredit.remove();
+    }
+
     document.getElementById("furigana-control").hidden = !lines.querySelector("ruby");
   }
 
