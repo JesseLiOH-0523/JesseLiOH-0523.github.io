@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#101010">
   <meta name="description" content="FrSCN’s personal site. Explore tools and videos for Touhou rhythm games, a lyrics collection, and a flight log.">
   <title>FrSCN · Personal site</title>
-  <link rel="stylesheet" href="assets/home.css?v=aviation-status-1">
+  <link rel="stylesheet" href="assets/home.css?v=site-nav-2">
+  <link rel="stylesheet" href="assets/footer.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,15 +21,12 @@
         <a href="#travel">Travel</a>
         <a href="about/index.html">About</a>
       </nav>
-      <details class="locale">
-        <summary aria-label="Site language: English">EN <span aria-hidden="true">⌄</span></summary>
-        <div class="locale-menu">
-          <span lang="en">English <span aria-label="selected">✓</span></span>
-          <span lang="zh-Hans">简体中文 <small lang="en">Planned</small></span>
-          <span lang="fr">Français <small lang="en">Planned</small></span>
-          <span lang="ja">日本語 <small lang="en">Planned</small></span>
-        </div>
-      </details>
+      <select class="locale" aria-label="Site language">
+        <option value="en" lang="en" selected>English</option>
+        <option value="zh-Hans" lang="zh-Hans" disabled>简体中文 (Planned)</option>
+        <option value="ja" lang="ja" disabled>日本語 (Planned)</option>
+        <option value="fr" lang="fr" disabled>Français (Planned)</option>
+      </select>
     </div>
   </header>
   <main id="main" class="site-shell front">
@@ -121,9 +119,13 @@
       </div>
     </section>
   </main>
-  <footer class="site-shell site-footer">
-    <a class="wordmark" href="index.html" aria-label="FrSCN home">FrSCN<span>.</span></a>
-    <div><a href="about/index.html">About</a><a href="https://forms.gle/6vsonCgi7jmncady7">Submit feedback</a><a href="https://github.com/JesseLiOH">GitHub <span aria-hidden="true">↗</span></a></div>
+  <footer class="site-footer">
+    <nav class="site-footer-links" aria-label="Footer">
+      <a class="footer-brand" href="index.html" aria-label="FrSCN home">FrSCN<span aria-hidden="true">.</span></a>
+      <a href="about/index.html">About</a>
+      <a href="https://forms.gle/6vsonCgi7jmncady7">Submit feedback</a>
+      <a href="https://github.com/JesseLiOH">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
   </footer>
   <script>
     const player = document.getElementById("bad-apple-player");
