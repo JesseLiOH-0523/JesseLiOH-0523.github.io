@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-src 'self' about:; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <title>DanKaguPL · Accuracy Scatter Lab</title>
 <script src="./frame.js"></script>
+<link id="siteFooterStyles" rel="stylesheet" href="../../../assets/footer.css">
 <style>
   :root {--bg:#0b0d16;--panel:#171b2b;--panel-alt:#111521;--border:#2a3044;--ink:#eff2fd;--muted:#9ba7c3;--faint:#70809e;--purple:#b86efa;--gold:#ffcf58;--fp:#35d9ee;--white:#f3f6ff;--mint:#7fe1c3}
   *{box-sizing:border-box}
@@ -175,7 +176,8 @@
 </style>
 </head>
 <body>
-<div class="shell" id="dashboard">
+<div id="dashboard">
+<div class="shell">
  <a class="web-home" href="https://jesselioh.github.io/dankagu/#scatter-analyzer" target="_top">‹ DankaguPL Lab</a>
  <header class="header">
   <div class="brand"><div class="mark">✦</div><div><div class="eyebrow">DanKaguPL · performance lab</div><h1>Difficulty × Accuracy <span class="muted">/ Scatter</span></h1><div id="meta" class="subtitle" data-i18n="loading">从本地存档加载中…</div></div></div>
@@ -291,9 +293,17 @@
     <div class="under-table" id="tableNote" data-i18n="tableInitial">明细仅显示前 100 行，完整数据请导出 CSV。</div>
    </section>
    <div class="footnote" id="footnote" data-i18n="footnote">数据来自存档与 DLC17 评级、歌名表。同一首歌的不同谱面独立计点；准确度与 Clear/FC/AB/FP 标志可能来自不同场游玩。全程离线，不上传存档。</div>
-   <footer class="app-info"><span id="appInfo"></span> <a id="siteFeedback" href="https://forms.gle/6vsonCgi7jmncady7" target="_blank" rel="noopener noreferrer" data-i18n="feedback">提交反馈</a></footer>
+   <p class="app-info" id="appInfo"></p>
   </main>
  </div>
+</div>
+  <footer class="site-footer">
+    <nav class="site-footer-links" aria-label="Footer">
+      <a class="footer-brand" href="https://jesselioh.github.io/" aria-label="FrSCN home" target="_blank" rel="noopener noreferrer">FrSCN<span aria-hidden="true">.</span></a>
+      <a href="https://forms.gle/6vsonCgi7jmncady7" target="_blank" rel="noopener noreferrer" data-i18n="feedback">提交反馈</a>
+      <a href="https://github.com/JesseLiOH" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
 </div>
 <div id="statsLock" class="stats-lock" hidden role="dialog" aria-modal="true" aria-labelledby="statsLockTitle"><div class="panel stats-lock-card"><h2 id="statsLockTitle" data-i18n="statistics">统计数据</h2><p data-i18n="statsLocked">统计窗口已打开。关闭该窗口后才能继续操作主页面。</p><button class="btn" id="focusStatistics" type="button" data-i18n="focusStatistics">返回统计窗口</button></div></div>
 
@@ -896,7 +906,9 @@ function renderStatisticsWindow(popup,snapshot){
  .comparison-table .detail{font-size:11px;font-weight:400;margin-top:4px}.comparison-table .switch button{padding:5px 8px}
  @media(max-width:650px){.comparison-table th,.comparison-table td{padding:9px 7px}.comparison-table th:first-child{width:34%}.comparison-table .value{font-size:14px}}
  `;
- doc.head.append(style);
+ const footerStyles=doc.importNode($('siteFooterStyles'),true);
+ footerStyles.href=$('siteFooterStyles').href;
+ doc.head.append(style,footerStyles);
  const make=(tag,text,className,parent)=>{const el=doc.createElement(tag);if(text!==null&&text!==undefined)el.textContent=text;if(className)el.className=className;if(parent)parent.append(el);return el;};
  const wrap=make('main',null,'wrap',doc.body);
  const top=make('header',null,'top',wrap),heading=make('div',null,null,top);
@@ -1014,8 +1026,8 @@ function renderStatisticsWindow(popup,snapshot){
  };
  for(const [key,name] of choices){const button=make('button',t(name),null,switcher);button.id=name;button.type='button';button.addEventListener('click',()=>chooseWeight(key));buttons.push([button,key]);}
  chooseWeight('note_count');
- const footer=make('footer',sourceDescription(false,t),'foot',wrap);
- footer.append(' · ',doc.importNode($('siteFeedback'),true));
+ make('p',sourceDescription(false,t),'foot',wrap);
+ doc.body.append(doc.importNode(document.querySelector('.site-footer'),true));
  popup.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();popup.close();if(popup.closed)endStatistics();}});
  close.focus();
 }
