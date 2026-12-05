@@ -1,11 +1,11 @@
 :root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft Yahei",sans-serif;background:#0b0d16;color:#f1f0fa}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 22% 7%,#21162f 0,transparent 58%),#0b0d16}
+body{display:flex;flex-direction:column;margin:0;min-height:100vh;background:radial-gradient(ellipse at 22% 7%,#21162f 0,transparent 58%),#0b0d16}
 [hidden]{display:none!important}
 a{color:#d4b1fd;text-underline-offset:.24em}
 button,select{font:inherit}
 button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d8b3ff;outline-offset:4px}
-#start{max-width:75rem;margin:auto;padding:1.5rem 2rem 3rem}
+#start{width:100%;flex:1;max-width:75rem;margin:auto;padding:1.5rem 2rem 3rem}
 header,.language{display:flex;align-items:center}
 header{justify-content:space-between;gap:1rem}
 .back{font-size:.95rem;font-weight:650;text-decoration:none}
@@ -13,7 +13,7 @@ header{justify-content:space-between;gap:1rem}
 .language{gap:.55rem;color:#b5bdd2}
 .language svg{width:1.2rem;height:1.2rem}
 select{border:1px solid #625071;border-radius:.55rem;color:inherit;background:#161925;padding:.45rem .6rem}
-.intro,footer{max-width:44rem;margin-inline:auto}
+.intro,.app-version{max-width:44rem;margin-inline:auto}
 .intro{margin-top:clamp(2rem,10vh,8rem);border:1px solid #383348;border-radius:1.35rem;box-shadow:0 1.4rem 5rem #0003;background:linear-gradient(152deg,#201d30,#141928 86%);overflow:hidden}
 .heading,.picker,.guide{padding-inline:clamp(1.35rem,5vw,3rem)}
 .heading{padding-top:clamp(1.75rem,5vw,3rem)}
@@ -41,7 +41,8 @@ button:disabled{opacity:.65;cursor:wait}
 #copy-status:empty{margin:0}
 .path-steps{padding-inline-start:1.35rem;margin:.9rem 0 0;font-size:.92rem;line-height:1.6;color:#b9c3d7;overflow-wrap:anywhere}
 .path-steps li+li{margin-top:.3rem}
-footer{margin-top:.85rem;font-size:.8rem;color:#97a4bb;text-align:right}
+#start[hidden] + .site-footer{display:none}
+.app-version{margin-top:.85rem;font-size:.8rem;color:#97a4bb;text-align:right}
 #graph-frame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b0d16}
 @media(max-width:500px){#start{padding:1rem}.intro{margin-top:2.25rem}}
 dialog{max-width:32rem;width:calc(100vw - 2rem);color:#eaeef9;background:#1a1e2e;border:1px solid #56516b;border-radius:1.05rem;padding:1.5rem;box-shadow:0 1rem 5rem #0007}
