@@ -7,7 +7,8 @@
   <meta name="description" content="Analyze chart accuracy and compare two players. Open CSV reports locally or choose the private reader for game saves.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Scatter Analyzer · DankaguPL Lab</title>
-  <link rel="stylesheet" href="./app.css?ui=privacy-policy">
+  <link rel="stylesheet" href="./app.css?ui=site-footer">
+  <link rel="stylesheet" href="../../../assets/footer.css">
   <script src="./config.js"></script>
   <script src="./browser.js?ui=site-feedback" defer></script>
 </head>
@@ -47,9 +48,16 @@
         </ol>
       </section>
     </section>
-    <footer>Scatter Analyzer v1.9.3 <span aria-hidden="true">·</span> <a href="https://forms.gle/6vsonCgi7jmncady7" target="_blank" rel="noopener noreferrer" data-text="feedback">Submit feedback</a></footer>
+    <p class="app-version">Scatter Analyzer v1.9.3</p>
     <noscript>This analyzer requires JavaScript to read your report locally.</noscript>
   </main>
+  <footer class="site-footer">
+    <nav class="site-footer-links" aria-label="Footer">
+      <a class="footer-brand" href="../../../index.html" aria-label="FrSCN home" target="_blank" rel="noopener noreferrer">FrSCN<span aria-hidden="true">.</span></a>
+      <a href="https://forms.gle/6vsonCgi7jmncady7" target="_blank" rel="noopener noreferrer" data-text="feedback">Submit feedback</a>
+      <a href="https://github.com/JesseLiOH" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
   <dialog id="consent" aria-labelledby="consent-title" aria-describedby="consent-body consent-destination">
     <form method="dialog">
       <h2 id="consent-title" data-text="consentTitle">Send this game save for analysis?</h2>
