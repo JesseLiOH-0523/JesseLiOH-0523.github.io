@@ -6,8 +6,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore chart difficulty and note accuracy in Touhou Danmaku Kagura Phantasia Lost. Open Scatter Analyzer online, or download the Windows app.">
   <title>DankaguPL Lab · FrSCN</title>
-  <link rel="stylesheet" href="../assets/home.css">
-  <link rel="stylesheet" href="../assets/sections.css">
+  <link rel="stylesheet" href="../assets/home.css?v=site-nav-2">
+  <link rel="stylesheet" href="../assets/footer.css">
+  <link rel="stylesheet" href="../assets/sections.css?v=site-nav-2">
   <link rel="stylesheet" href="./lab.css">
 </head>
 <body class="inner-page lab-page">
@@ -22,15 +23,12 @@
         <a href="../index.html#travel">Travel</a>
         <a href="../about/index.html">About</a>
       </nav>
-      <details class="locale">
-        <summary aria-label="Site language: English">EN <span aria-hidden="true">⌄</span></summary>
-        <div class="locale-menu">
-          <span lang="en">English <span aria-label="selected">✓</span></span>
-          <span lang="zh-Hans">简体中文 <small lang="en">Planned</small></span>
-          <span lang="fr">Français <small lang="en">Planned</small></span>
-          <span lang="ja">日本語 <small lang="en">Planned</small></span>
-        </div>
-      </details>
+      <select class="locale" aria-label="Site language">
+        <option value="en" lang="en" selected>English</option>
+        <option value="zh-Hans" lang="zh-Hans" disabled>简体中文 (Planned)</option>
+        <option value="ja" lang="ja" disabled>日本語 (Planned)</option>
+        <option value="fr" lang="fr" disabled>Français (Planned)</option>
+      </select>
     </div>
   </header>
   <main class="wrap lab" id="main">
@@ -166,10 +164,12 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap foot">
-    <a href="../index.html">FrSCN</a>
-    <a href="https://forms.gle/6vsonCgi7jmncady7">Submit feedback</a>
-    <a href="https://github.com/JesseLiOH">GitHub <span aria-hidden="true">↗</span></a>
-  </div></footer>
+  <footer class="site-footer">
+    <nav class="site-footer-links" aria-label="Footer">
+      <a class="footer-brand" href="../index.html" aria-label="FrSCN home">FrSCN<span aria-hidden="true">.</span></a>
+      <a href="https://forms.gle/6vsonCgi7jmncady7">Submit feedback</a>
+      <a href="https://github.com/JesseLiOH">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
 </body>
 </html>
