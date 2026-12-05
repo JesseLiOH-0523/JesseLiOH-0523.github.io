@@ -24,12 +24,7 @@ h2 { font-size: clamp(1.55rem, 3.4vw, 2.6rem); letter-spacing: -.045em; font-wei
 .inner-links { display: flex; gap: 1.3rem; flex-wrap: wrap; margin-top: 1.25rem; }
 .names { font: 600 clamp(1.25rem, 3vw, 2rem)/1.6 "Inter", Arial, sans-serif; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .names div + div { color: var(--inner-muted); }
-.site-footer { border-top: 1px solid var(--inner-rule); margin-top: clamp(3.5rem, 10vw, 7rem); }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.4rem; font-size: .87rem; color: var(--inner-muted); }
-.site-footer > .lyrics-footer { display: block; color: var(--inner-muted); font-size: .875rem; line-height: 1.5; }
-.lyrics-footer .foot { justify-content: flex-start; flex-wrap: wrap; padding: .75rem 0 0; }
-.foot a { text-decoration: none; }
-.foot a:hover { text-decoration: underline; }
+.inner-page .site-footer { margin-top: clamp(3.5rem, 10vw, 7rem); }
 .archive-title { font-family: "Baskervville", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.055em; }
 .collection .row { border-top: 1px solid var(--inner-rule); padding-block: 1.25rem; }
 .collection .row a { text-decoration: none; }
@@ -64,11 +59,6 @@ html[data-reader-theme="light"] .song-reader {
   --inner-muted: var(--secondary);
   --inner-rule: var(--rule);
   --inner-signal: var(--signal);
-}
-html[data-reader-theme="light"] .song-reader .locale-menu {
-  background: var(--ink);
-  border-color: var(--rule);
-  box-shadow: 0 6px 20px #0002;
 }
 .song-reader .inner-intro {
   padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3.5vw, 2.5rem);
