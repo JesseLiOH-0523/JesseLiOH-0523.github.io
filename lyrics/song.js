@@ -78,7 +78,8 @@ function languageTag(value) {
 }
 
 function startReader(versions) {
-  const buttons = document.querySelectorAll("#languages button[data-language]");
+  const languages = document.getElementById("languages");
+  const buttons = Array.from(languages.querySelectorAll("button[data-language]"));
   const picker = document.getElementById("versions");
   const furigana = document.getElementById("furigana");
   const coverCredit = document.createElement("p");
@@ -91,9 +92,17 @@ function startReader(versions) {
     if (!groups.has(language)) groups.set(language, []);
     groups.get(language).push(index);
   });
-  const buttonLanguages = new Set(Array.from(buttons, button => button.dataset.language));
-  const hasOtherLanguages = [...groups.keys()].some(language => !buttonLanguages.has(language));
-  const allIndices = versions.map((_, index) => index);
+  // Keep older catalogues with additional vocal languages navigable.
+  for (const language of groups.keys()) {
+    if (buttons.some(button => button.dataset.language === language)) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "reader-language";
+    button.dataset.language = language;
+    button.textContent = language.toUpperCase() || "Other";
+    languages.append(button);
+    buttons.push(button);
+  }
 
   function showVersion(index) {
     const version = versions[index];
@@ -102,16 +111,12 @@ function startReader(versions) {
     for (const button of buttons) {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     }
-    // The full selector keeps versions in additional languages accessible.
-    const choices = hasOtherLanguages ? allIndices : groups.get(language);
-    const options = choices.map(i => {
-      const tag = tags[i];
-      const sameLanguage = groups.get(tag.split("-")[0]);
-      const languageName = tag.toUpperCase() || "Other";
-      const name = sameLanguage.length === 1
-        ? languageName
-        : languageName + " · " + (sameLanguage.indexOf(i) + 1);
-      return new Option(name, String(i));
+    const choices = groups.get(language);
+    const labels = choices.map((i, position) => versions[i].label?.trim() || `Version ${position + 1}`);
+    const options = choices.map((i, position) => {
+      const label = labels[position];
+      const duplicate = labels.indexOf(label) !== labels.lastIndexOf(label);
+      return new Option(duplicate ? `${label} (${position + 1})` : label, String(i));
     });
     picker.replaceChildren(...options);
     picker.value = String(index);
